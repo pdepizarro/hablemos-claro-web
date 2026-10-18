@@ -1,17 +1,16 @@
 import Image from "next/image";
 import Link from "next/link";
-import { Youtube, Twitter, Instagram, Music } from "lucide-react";
+import { Youtube, Instagram, Music } from "lucide-react";
 
 import { navLinks, ctaLink } from "@/content/navigation";
-import { socialLinks, contactEmail } from "@/content/social-links";
+import { socialLinks, contactEmail, type SocialPlatform } from "@/content/social-links";
 import { MobileNav } from "./MobileNav";
 
-const socialIcons = {
+const socialIcons: Record<Exclude<SocialPlatform, "twitter">, typeof Youtube> = {
   youtube: Youtube,
-  twitter: Twitter,
   instagram: Instagram,
   tiktok: Music
-} as const;
+};
 
 /** Server Component. El único Client Component anidado es MobileNav. */
 export function Header() {
@@ -36,7 +35,7 @@ export function Header() {
           </a>
           <div className="flex items-center gap-4" aria-label="Redes sociales">
             {socialLinks.map((s) => {
-              const Icon = socialIcons[s.platform];
+              const Icon = s.platform === "twitter" ? null : socialIcons[s.platform];
               return (
                 <a
                   key={s.platform}
@@ -45,7 +44,18 @@ export function Header() {
                   className="text-hc-muted transition-colors hover:text-hc-yellow focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-hc-yellow"
                   {...(s.href !== "#" ? { target: "_blank", rel: "noopener noreferrer" } : {})}
                 >
-                  <Icon size={16} aria-hidden="true" />
+                  {Icon ? (
+                    <Icon size={16} aria-hidden="true" />
+                  ) : (
+                    <Image
+                      src="/img/logos/x_logo.png"
+                      alt=""
+                      width={16}
+                      height={16}
+                      className="h-4 w-4 object-contain opacity-60 transition-opacity hover:opacity-100"
+                      aria-hidden="true"
+                    />
+                  )}
                 </a>
               );
             })}
