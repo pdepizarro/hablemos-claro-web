@@ -52,7 +52,7 @@ export function Header() {
                       alt=""
                       width={16}
                       height={16}
-                      className="h-4 w-4 object-contain opacity-60 transition-opacity hover:opacity-100"
+                      className="h-4 w-4 object-contain opacity-60 mix-blend-screen transition-opacity hover:opacity-100"
                       aria-hidden="true"
                     />
                   )}
