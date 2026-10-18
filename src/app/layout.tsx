@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import { Analytics } from "@vercel/analytics/next";
 import { Yeseva_One, Open_Sans } from "next/font/google";
 
+import { socialLinks } from "@/content/social-links";
 import { defaultMetadata, siteConfig } from "@/shared/config";
 import { Footer, Header } from "@/shared/layout";
 import "@/styles/globals.css";
@@ -29,6 +30,7 @@ const jsonLd = {
   description: siteConfig.description,
   url: siteConfig.url,
   logo: `${siteConfig.url}/img/components/logo_hablemos_claro.png`,
+  sameAs: socialLinks.map((social) => social.href),
   contactPoint: {
     "@type": "ContactPoint",
     email: "contacto@hablemosclaro.es",

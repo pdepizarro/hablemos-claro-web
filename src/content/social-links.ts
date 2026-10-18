@@ -6,15 +6,15 @@ export type SocialLink = {
   platform: SocialPlatform;
 };
 
-/**
- * Actualizar href con las URLs reales de las redes sociales
- * cuando estén disponibles.
- */
 export const socialLinks: SocialLink[] = [
-  { label: "YouTube", href: "#", platform: "youtube" },
-  { label: "X (Twitter)", href: "#", platform: "twitter" },
-  { label: "Instagram", href: "#", platform: "instagram" },
-  { label: "TikTok", href: "#", platform: "tiktok" }
+  {
+    label: "YouTube",
+    href: "https://www.youtube.com/@asociacionhablemosclaro",
+    platform: "youtube"
+  },
+  { label: "Instagram", href: "https://www.instagram.com/hablemos.claro.es/", platform: "instagram" },
+  { label: "TikTok", href: "https://www.tiktok.com/@hablemos.claro.es", platform: "tiktok" },
+  { label: "X (Twitter)", href: "https://x.com/HablemosClaroSp", platform: "twitter" }
 ];
 
 export const contactEmail = "asociacionhablemosclaro@gmail.com";

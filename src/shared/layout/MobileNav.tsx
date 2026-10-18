@@ -1,11 +1,20 @@
 "use client";
 
+import Image from "next/image";
 import Link from "next/link";
 import { useEffect, useRef, useState } from "react";
 import { usePathname } from "next/navigation";
 import { Menu, X } from "lucide-react";
 
 import { navLinks, ctaLink } from "@/content/navigation";
+import { socialLinks } from "@/content/social-links";
+
+const socialLogos: Record<string, string> = {
+  youtube: "/img/logos/youtube_logo.png",
+  twitter: "/img/logos/x_logo.png",
+  instagram: "/img/logos/instagram_logo.png",
+  tiktok: "/img/logos/tiktok_logo.png"
+};
 
 export function MobileNav() {
   const [isOpen, setIsOpen] = useState(false);
@@ -149,6 +158,32 @@ export function MobileNav() {
             >
               {ctaLink.label}
             </Link>
+            <div className="mt-6">
+              <h2 className="mb-3 text-sm font-semibold text-hc-muted">Síguenos</h2>
+              <ul className="grid grid-cols-2 gap-3">
+                {socialLinks.map((social) => (
+                  <li key={social.platform}>
+                    <a
+                      href={social.href}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      aria-label={`Seguir a Hablemos Claro en ${social.label}`}
+                      className="flex items-center gap-2 rounded-lg px-2 py-2 text-sm font-semibold text-hc-text transition-colors hover:bg-white/5 hover:text-hc-yellow focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-hc-yellow"
+                    >
+                      <Image
+                        src={socialLogos[social.platform]}
+                        alt=""
+                        width={24}
+                        height={24}
+                        className="h-6 w-6 object-contain"
+                        aria-hidden="true"
+                      />
+                      {social.label}
+                    </a>
+                  </li>
+                ))}
+              </ul>
+            </div>
           </div>
         </nav>
       </div>
