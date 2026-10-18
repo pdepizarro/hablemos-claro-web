@@ -1,16 +1,8 @@
 import Image from "next/image";
 import Link from "next/link";
-import { Youtube, Instagram, Music } from "lucide-react";
 
 import { navLinks, ctaLink } from "@/content/navigation";
-import { socialLinks, contactEmail, type SocialPlatform } from "@/content/social-links";
 import { MobileNav } from "./MobileNav";
-
-const socialIcons: Record<Exclude<SocialPlatform, "twitter">, typeof Youtube> = {
-  youtube: Youtube,
-  instagram: Instagram,
-  tiktok: Music
-};
 
 /** Server Component. El único Client Component anidado es MobileNav. */
 export function Header() {
@@ -24,45 +16,6 @@ export function Header() {
         backgroundSize: "100% 100%"
       }}
     >
-      {/* Topbar — solo escritorio */}
-      <div className="hidden border-b border-white/10 lg:block">
-        <div className="container flex h-10 items-center justify-between text-sm">
-          <a
-            href={`mailto:${contactEmail}`}
-            className="text-hc-muted transition-colors hover:text-hc-yellow"
-          >
-            {contactEmail}
-          </a>
-          <div className="flex items-center gap-4" aria-label="Redes sociales">
-            {socialLinks.map((s) => {
-              const Icon = s.platform === "twitter" ? null : socialIcons[s.platform];
-              return (
-                <a
-                  key={s.platform}
-                  href={s.href}
-                  aria-label={s.label}
-                  className="text-hc-muted transition-colors hover:text-hc-yellow focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-hc-yellow"
-                  {...(s.href !== "#" ? { target: "_blank", rel: "noopener noreferrer" } : {})}
-                >
-                  {Icon ? (
-                    <Icon size={16} aria-hidden="true" />
-                  ) : (
-                    <Image
-                      src="/img/logos/x_logo.png"
-                      alt=""
-                      width={16}
-                      height={16}
-                      className="h-4 w-4 object-contain opacity-100 mix-blend-screen"
-                      aria-hidden="true"
-                    />
-                  )}
-                </a>
-              );
-            })}
-          </div>
-        </div>
-      </div>
-
       {/* Barra de navegación principal */}
       <div className="container flex h-20 items-center justify-between">
         {/* Logo */}
