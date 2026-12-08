@@ -36,7 +36,7 @@ export function MobileNav() {
     measure();
     window.addEventListener("resize", measure);
     return () => window.removeEventListener("resize", measure);
-  }, []);
+  }, [isOpen]);
 
   // Cerrar al cambiar de ruta
   useEffect(() => {
@@ -116,7 +116,7 @@ export function MobileNav() {
         style={{ top: headerHeight }}
       >
         <div
-          className={`absolute inset-0 bg-black/72 transition-opacity duration-300 ${
+          className={`absolute inset-0 bg-black/70 backdrop-blur-sm transition-opacity duration-300 ${
             isOpen ? "opacity-100" : "opacity-0"
           }`}
           onClick={() => setIsOpen(false)}
@@ -125,15 +125,21 @@ export function MobileNav() {
 
         <nav
           ref={menuRef}
-          className={`absolute right-0 top-0 flex h-full w-80 max-w-[90vw] flex-col overflow-y-auto border-l border-hc-yellow/20 bg-[#060606] px-5 pb-[calc(1.5rem+env(safe-area-inset-bottom))] pt-6 shadow-2xl transition-transform duration-300 ease-out ${
+          className={`absolute right-0 top-0 flex h-full w-80 max-w-[90vw] flex-col overflow-y-auto border-l border-hc-yellow/20 bg-[#060606] px-5 pb-[calc(1.5rem+env(safe-area-inset-bottom))] pt-6 shadow-2xl transition-transform duration-500 ease-hc-out ${
             isOpen ? "translate-x-0" : "translate-x-full"
           }`}
         >
           <ul className="flex flex-col gap-2">
-            {navLinks.map((link) => {
+            {navLinks.map((link, idx) => {
               const isActive = isClientMounted && pathname === link.href;
               return (
-                <li key={link.href}>
+                <li
+                  key={link.href}
+                  className={`transition-all duration-500 ease-hc-out ${
+                    isOpen ? "translate-x-0 opacity-100" : "translate-x-6 opacity-0"
+                  }`}
+                  style={{ transitionDelay: isOpen ? `${120 + idx * 60}ms` : "0ms" }}
+                >
                   <Link
                     href={link.href}
                     className={`block rounded-lg px-3 py-3.5 text-lg font-semibold transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-hc-yellow ${
@@ -153,7 +159,7 @@ export function MobileNav() {
           <div className="mt-auto border-t border-white/10 pt-6">
             <Link
               href={ctaLink.href}
-              className="block rounded bg-hc-yellow px-4 py-3 text-center text-lg font-bold text-black transition-colors hover:bg-hc-red hover:text-white focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-hc-yellow"
+              className="block rounded-full bg-hc-yellow px-4 py-3 text-center text-lg font-bold text-black transition-colors hover:bg-hc-red hover:text-white focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-hc-yellow"
               onClick={() => setIsOpen(false)}
             >
               {ctaLink.label}

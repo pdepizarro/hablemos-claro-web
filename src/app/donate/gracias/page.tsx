@@ -29,8 +29,9 @@ export default async function DonateThankYouPage({ searchParams }: ThankYouPageP
   return (
     <Section>
       <div className="container">
-        <div className="mx-auto max-w-3xl rounded-hc-lg border border-hc-yellow/30 bg-white/5 p-6 text-center shadow-hc-card sm:p-10">
-          <SectionTitle as="h1">
+        <div className="relative mx-auto max-w-3xl animate-pop-in overflow-hidden rounded-hc-lg border border-white/10 bg-gradient-to-b from-hc-yellow/[0.08] to-white/[0.02] p-6 text-center shadow-hc-card sm:p-12">
+          <div aria-hidden="true" className="hc-flag-stripe absolute inset-x-0 top-0 h-1" />
+          <SectionTitle as="h1" eyebrow="Donación completada">
             <Highlight>Gracias</Highlight>
           </SectionTitle>
           <p className="mx-auto mt-4 max-w-2xl text-2xl font-semibold leading-tight text-hc-text sm:text-3xl">
@@ -51,7 +52,7 @@ export default async function DonateThankYouPage({ searchParams }: ThankYouPageP
           <div className="mt-8 flex flex-col items-center gap-4">
             <Link
               href={routes.home}
-              className="inline-flex rounded bg-hc-yellow px-6 py-3 font-bold text-black transition-colors hover:bg-[#FFD54A] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-hc-yellow focus-visible:ring-offset-2 focus-visible:ring-offset-black"
+              className="inline-flex items-center justify-center rounded-full bg-hc-yellow px-7 py-3.5 font-bold text-black shadow-hc-glow transition-all duration-300 ease-hc-out hover:-translate-y-0.5 hover:bg-hc-red hover:text-white hover:shadow-hc-glow-red focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-hc-yellow focus-visible:ring-offset-2 focus-visible:ring-offset-black"
             >
               Volver a Hablemos Claro
             </Link>

@@ -146,28 +146,28 @@ export function EventsCalendar({ events, todayIso, hasError }: EventsCalendarPro
   }
 
   const navButton =
-    "inline-flex h-10 items-center justify-center rounded border border-black/15 bg-white px-3 text-sm font-semibold text-black transition-colors hover:bg-black hover:text-white focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-hc-yellow";
+    "inline-flex h-10 min-w-10 items-center justify-center rounded-full border border-white/15 bg-white/[0.04] px-3 text-sm font-semibold text-hc-text transition-all duration-300 ease-hc-out hover:border-hc-yellow/60 hover:text-hc-yellow active:scale-95 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-hc-yellow";
 
   return (
-    <div className="bg-white text-black">
-      <div className="flex flex-wrap items-center justify-between gap-3 border-b border-black/10 p-3 sm:p-4">
-        <h2 className="font-heading text-xl font-bold sm:text-2xl" aria-live="polite">
+    <div className="text-hc-text">
+      <div className="flex flex-wrap items-center justify-between gap-3 border-b border-white/10 p-4 sm:p-5">
+        <h2 key={monthLabel} className="animate-fade-in font-heading text-xl sm:text-2xl" aria-live="polite">
           {monthLabel}
         </h2>
         <div className="flex items-center gap-2">
           <button type="button" onClick={() => shiftMonth(-1)} className={navButton} aria-label="Mes anterior">
-            ‹
+            <span aria-hidden="true" className="text-lg leading-none">‹</span>
           </button>
           <button type="button" onClick={goToToday} className={navButton}>
             Hoy
           </button>
           <button type="button" onClick={() => shiftMonth(1)} className={navButton} aria-label="Mes siguiente">
-            ›
+            <span aria-hidden="true" className="text-lg leading-none">›</span>
           </button>
         </div>
       </div>
 
-      <div className="grid grid-cols-7 border-b border-black/10 bg-black/[0.03] text-center text-xs font-semibold uppercase tracking-wider text-black/60">
+      <div className="grid grid-cols-7 border-b border-white/10 bg-white/[0.02] text-center text-xs font-semibold uppercase tracking-[0.2em] text-hc-muted/70">
         {WEEKDAYS.map((d) => (
           <div key={d} className="py-2">
             {d}
@@ -175,7 +175,7 @@ export function EventsCalendar({ events, todayIso, hasError }: EventsCalendarPro
         ))}
       </div>
 
-      <div className="grid grid-cols-7">
+      <div key={monthStart} className="grid animate-fade-in grid-cols-7">
         {cells.map((iso) => {
           const dayEvents = eventsByDay.get(iso) ?? [];
           const inMonth = iso >= monthStart && iso <= monthEnd;
@@ -188,8 +188,9 @@ export function EventsCalendar({ events, todayIso, hasError }: EventsCalendarPro
             <div
               key={iso}
               className={[
-                "min-h-[3.75rem] min-w-0 border-b border-r border-black/10 p-1 sm:min-h-[7rem] sm:p-1.5",
-                inMonth ? "bg-white" : "bg-black/[0.04] text-black/40"
+                "min-h-[3.75rem] min-w-0 border-b border-r border-white/[0.07] p-1 transition-colors duration-300 sm:min-h-[7rem] sm:p-1.5",
+                inMonth ? "hover:bg-white/[0.03]" : "bg-black/40 text-hc-muted/30",
+                isToday ? "bg-hc-yellow/[0.06]" : ""
               ].join(" ")}
             >
               <div className="flex justify-center sm:justify-start">
@@ -202,7 +203,7 @@ export function EventsCalendar({ events, todayIso, hasError }: EventsCalendarPro
                     } del ${formatEventDate(iso)}`}
                     className={[
                       "flex h-6 min-w-6 items-center justify-center rounded-full px-1 text-xs font-semibold sm:h-7 sm:min-w-7 sm:text-sm",
-                      isToday ? "bg-black text-white" : "hover:bg-black/10",
+                      isToday ? "bg-hc-yellow text-black" : "transition-colors hover:bg-white/10",
                       "focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-hc-yellow"
                     ].join(" ")}
                   >
@@ -212,7 +213,7 @@ export function EventsCalendar({ events, todayIso, hasError }: EventsCalendarPro
                   <span
                     className={[
                       "flex h-6 w-6 items-center justify-center rounded-full text-xs font-semibold sm:h-7 sm:w-7 sm:text-sm",
-                      isToday ? "bg-black text-white" : ""
+                      isToday ? "bg-hc-yellow text-black" : ""
                     ].join(" ")}
                   >
                     {Number(iso.slice(8))}
@@ -233,7 +234,7 @@ export function EventsCalendar({ events, todayIso, hasError }: EventsCalendarPro
                         key={`${event.id}-${iso}`}
                         onClick={() => setSelectedEvents([event])}
                         aria-label={`Ver detalles: ${event.title}`}
-                        className={`line-clamp-2 break-words rounded px-1.5 py-0.5 text-left text-xs font-semibold leading-tight focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-black ${chipStyles[event.source]}`}
+                        className={`line-clamp-2 break-words rounded-md px-1.5 py-1 text-left text-xs font-semibold leading-tight transition-all duration-300 ease-hc-out hover:-translate-y-px hover:brightness-110 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white ${chipStyles[event.source]}`}
                       >
                         {event.startTime && iso === event.startDate ? `${event.startTime} ` : ""}
                         {event.title}
@@ -243,7 +244,7 @@ export function EventsCalendar({ events, todayIso, hasError }: EventsCalendarPro
                       <button
                         type="button"
                         onClick={() => setExpandedDay(iso)}
-                        className="px-1 text-left text-xs font-semibold text-black/60 hover:text-black focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-hc-yellow"
+                        className="px-1 text-left text-xs font-semibold text-hc-muted hover:text-hc-yellow focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-hc-yellow"
                         aria-label={`Mostrar ${hidden} eventos más`}
                       >
                         +{hidden} más
@@ -259,7 +260,7 @@ export function EventsCalendar({ events, todayIso, hasError }: EventsCalendarPro
                         onClick={() => setSelectedEvents([event])}
                         aria-label={`Ver detalles: ${event.title}`}
                         title={event.title}
-                        className={`h-2.5 w-2.5 rounded-full ${dotStyles[event.source]} focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-black focus-visible:ring-offset-2`}
+                        className={`h-2.5 w-2.5 rounded-full ${dotStyles[event.source]} focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white focus-visible:ring-offset-2 focus-visible:ring-offset-black`}
                       />
                     ))}
                   </div>
@@ -271,7 +272,7 @@ export function EventsCalendar({ events, todayIso, hasError }: EventsCalendarPro
       </div>
 
       {hasError && (
-        <p className="m-3 rounded border border-hc-red/40 bg-hc-red/10 px-3 py-2 text-sm text-hc-red sm:m-4">
+        <p className="m-3 rounded-hc-md border border-hc-red/40 bg-hc-red/15 px-3 py-2 text-sm text-red-300 sm:m-4">
           No hemos podido cargar todos los calendarios. Inténtalo de nuevo en unos minutos.
         </p>
       )}
@@ -279,20 +280,20 @@ export function EventsCalendar({ events, todayIso, hasError }: EventsCalendarPro
       {selectedEvents.length > 0 && typeof document !== "undefined"
         ? createPortal(
             <div
-              className="fixed inset-0 z-50 flex items-center justify-center overflow-y-auto bg-black/80 p-4"
+              className="fixed inset-0 z-50 flex animate-fade-in items-center justify-center overflow-y-auto bg-black/75 p-4 backdrop-blur-sm"
               onClick={() => setSelectedEvents([])}
             >
               <section
                 role="dialog"
                 aria-modal="true"
                 aria-labelledby="calendar-events-title"
-                className="relative my-auto max-h-[min(90vh,48rem)] w-full max-w-xl overflow-y-auto rounded-hc-lg border border-hc-yellow/30 bg-[#0a0a0a] p-5 text-hc-text shadow-hc-card sm:p-7"
+                className="relative my-auto max-h-[min(90vh,48rem)] w-full max-w-xl animate-pop-in overflow-y-auto rounded-hc-lg border border-white/10 bg-[#0b0b0b] p-5 text-hc-text shadow-[0_30px_80px_rgba(0,0,0,0.7)] sm:p-7"
                 onClick={(event) => event.stopPropagation()}
               >
                 <button
                   type="button"
                   onClick={() => setSelectedEvents([])}
-                  className="absolute right-3 top-3 rounded px-2 py-1 text-hc-muted transition-colors hover:text-hc-yellow focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-hc-yellow"
+                  className="absolute right-3 top-3 flex h-9 w-9 items-center justify-center rounded-full text-hc-muted transition-colors hover:bg-white/10 hover:text-hc-yellow focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-hc-yellow"
                   aria-label="Cerrar detalles de eventos"
                 >
                   ✕
@@ -300,7 +301,7 @@ export function EventsCalendar({ events, todayIso, hasError }: EventsCalendarPro
 
                 <h3
                   id="calendar-events-title"
-                  className="mt-4 pr-8 font-heading text-2xl font-bold text-hc-yellow sm:text-3xl"
+                  className="mt-2 pr-10 font-heading text-2xl text-hc-yellow sm:text-3xl"
                 >
                   {selectedEvents.length === 1 ? "Detalle del evento" : "Eventos del día"}
                 </h3>
@@ -316,13 +317,13 @@ export function EventsCalendar({ events, todayIso, hasError }: EventsCalendarPro
                       >
                         {selectedEvent.source === "hablemos" ? "Hablemos Claro" : "Manifestación"}
                       </span>
-                      <h4 className="mt-3 font-heading text-xl font-bold text-hc-text">
+                      <h4 className="mt-3 font-heading text-xl text-hc-text">
                         {selectedEvent.title}
                       </h4>
 
                       <dl className="mt-4 space-y-3 text-sm sm:text-base">
                         <div>
-                          <dt className="font-semibold text-hc-text">Fecha</dt>
+                          <dt className="text-xs font-semibold uppercase tracking-[0.2em] text-hc-yellow/80">Fecha</dt>
                           <dd className="mt-1 text-hc-muted">
                             {formatEventDate(selectedEvent.startDate)}
                             {selectedEvent.endDate !== selectedEvent.startDate &&
@@ -331,7 +332,7 @@ export function EventsCalendar({ events, todayIso, hasError }: EventsCalendarPro
                         </div>
                         {selectedEvent.startTime && (
                           <div>
-                            <dt className="font-semibold text-hc-text">Hora</dt>
+                            <dt className="text-xs font-semibold uppercase tracking-[0.2em] text-hc-yellow/80">Hora</dt>
                             <dd className="mt-1 text-hc-muted">
                               {selectedEvent.startTime}
                               {selectedEvent.endTime ? ` – ${selectedEvent.endTime}` : ""}
@@ -340,7 +341,7 @@ export function EventsCalendar({ events, todayIso, hasError }: EventsCalendarPro
                         )}
                         {selectedEvent.location && (
                           <div>
-                            <dt className="font-semibold text-hc-text">Lugar</dt>
+                            <dt className="text-xs font-semibold uppercase tracking-[0.2em] text-hc-yellow/80">Lugar</dt>
                             <dd className="mt-1">
                               <a
                                 href={`https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(
@@ -357,7 +358,7 @@ export function EventsCalendar({ events, todayIso, hasError }: EventsCalendarPro
                         )}
                         {selectedEvent.description && (
                           <div>
-                            <dt className="font-semibold text-hc-text">Descripción</dt>
+                            <dt className="text-xs font-semibold uppercase tracking-[0.2em] text-hc-yellow/80">Descripción</dt>
                             <dd className="mt-1 whitespace-pre-wrap text-hc-muted">
                               {selectedEvent.description}
                             </dd>

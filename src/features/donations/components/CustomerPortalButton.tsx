@@ -47,7 +47,7 @@ export function CustomerPortalButton({ sessionId }: CustomerPortalButtonProps) {
         type="button"
         onClick={handleOpenPortal}
         disabled={status === "loading"}
-        className="w-full rounded border border-hc-yellow/45 bg-white/5 px-5 py-3 font-semibold text-hc-text transition-colors hover:border-hc-yellow hover:bg-hc-yellow/15 hover:text-hc-yellow focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-hc-yellow focus-visible:ring-offset-2 focus-visible:ring-offset-black disabled:cursor-not-allowed disabled:opacity-60 sm:w-auto"
+        className="w-full rounded-full border border-white/15 bg-white/[0.04] px-6 py-3 font-semibold text-hc-text transition-all duration-300 ease-hc-out hover:-translate-y-0.5 hover:border-hc-yellow/60 hover:text-hc-yellow focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-hc-yellow focus-visible:ring-offset-2 focus-visible:ring-offset-black disabled:cursor-not-allowed disabled:opacity-60 sm:w-auto"
       >
         {status === "loading" ? "Abriendo portal..." : "Gestionar mi suscripción"}
       </button>

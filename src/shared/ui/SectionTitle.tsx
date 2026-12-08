@@ -8,11 +8,13 @@ type SectionTitleProps = {
   className?: string;
   /** Alineación del título. */
   align?: "left" | "center";
+  /** Texto corto en mayúsculas que aparece encima del título. */
+  eyebrow?: string;
 };
 
 const sizes: Record<HeadingLevel, string> = {
-  h1: "text-5xl sm:text-6xl",
-  h2: "text-3xl sm:text-4xl",
+  h1: "text-4xl sm:text-5xl lg:text-6xl",
+  h2: "text-3xl sm:text-4xl lg:text-5xl",
   h3: "text-2xl sm:text-3xl",
   h4: "text-xl sm:text-2xl"
 };
@@ -21,9 +23,10 @@ export function SectionTitle({
   children,
   as: Tag = "h2",
   className = "",
-  align = "center"
+  align = "center",
+  eyebrow
 }: SectionTitleProps) {
-  return (
+  const heading = (
     <Tag
       className={[
         "font-heading font-bold leading-tight text-hc-text",
@@ -36,6 +39,15 @@ export function SectionTitle({
     >
       {children}
     </Tag>
+  );
+
+  if (!eyebrow) return heading;
+
+  return (
+    <div className={align === "center" ? "flex flex-col items-center" : "flex flex-col items-start"}>
+      <span className="hc-eyebrow mb-4">{eyebrow}</span>
+      {heading}
+    </div>
   );
 }
 

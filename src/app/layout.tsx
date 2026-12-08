@@ -42,6 +42,10 @@ export default function RootLayout({ children }: RootLayoutProps) {
   return (
     <html lang="es" suppressHydrationWarning>
       <head>
+        {/* Marca que hay JS antes del primer pintado para activar las animaciones de entrada */}
+        <script
+          dangerouslySetInnerHTML={{ __html: "document.documentElement.classList.add('hc-js')" }}
+        />
         <script
           type="application/ld+json"
           dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
@@ -51,7 +55,7 @@ export default function RootLayout({ children }: RootLayoutProps) {
         {/* Skip link de accesibilidad */}
         <a
           href="#main-content"
-          className="sr-only focus:not-sr-only focus:absolute focus:left-4 focus:top-4 focus:z-50 focus:rounded focus:bg-hc-yellow focus:px-4 focus:py-2 focus:font-semibold focus:text-black"
+          className="sr-only focus:not-sr-only focus:absolute focus:left-4 focus:top-4 focus:z-50 focus:rounded-full focus:bg-hc-yellow focus:px-4 focus:py-2 focus:font-semibold focus:text-black"
         >
           Saltar al contenido principal
         </a>

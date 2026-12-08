@@ -115,7 +115,7 @@ export function MembersSection() {
     <Section id="socios">
       <div className="container">
         <div className="mb-14 text-center">
-          <SectionTitle>
+          <SectionTitle eyebrow="Equipo">
             <Highlight>Junta Directiva</Highlight>
           </SectionTitle>
         </div>
@@ -165,11 +165,11 @@ export function MembersSection() {
                   key={member.name}
                   ref={(el) => { itemRefs.current[idx] = el; }}
                   className={[
-                    "relative shrink-0 overflow-hidden rounded-hc-lg",
-                    "transition-all duration-500 ease-out",
+                    "group relative shrink-0 overflow-hidden rounded-hc-lg border",
+                    "transition-all duration-700 ease-hc-out",
                     isActive
-                      ? "w-64 sm:w-72 lg:w-80 opacity-100 shadow-hc-card ring-2 ring-hc-yellow/50"
-                      : "w-48 sm:w-52 lg:w-60 opacity-60 scale-95 shadow-md"
+                      ? "w-64 border-hc-yellow/50 opacity-100 shadow-hc-glow sm:w-72 lg:w-80"
+                      : "w-48 scale-95 border-white/10 opacity-55 shadow-md sm:w-52 lg:w-60"
                   ].join(" ")}
                 >
                   <div className="relative aspect-square w-full">
@@ -178,13 +178,13 @@ export function MembersSection() {
                       alt={`Foto de ${member.name}, ${member.role}`}
                       fill
                       draggable={false}
-                      className="pointer-events-none object-cover object-top"
+                      className="pointer-events-none object-cover object-top transition-transform duration-700 ease-hc-out group-hover:scale-105"
                       sizes="(min-width: 1024px) 320px, (min-width: 640px) 288px, 256px"
                     />
                   </div>
-                  <div className="absolute inset-x-0 bottom-0 bg-gradient-to-t from-black/90 via-black/60 to-transparent p-5">
-                    <p className="font-heading text-xl font-bold text-hc-text">{member.name}</p>
-                    <p className="mt-1 text-sm text-hc-yellow">{member.role}</p>
+                  <div className="absolute inset-x-0 bottom-0 bg-gradient-to-t from-black via-black/70 to-transparent p-5 pt-12">
+                    <p className="font-heading text-xl text-hc-text">{member.name}</p>
+                    <p className="mt-1.5 text-xs font-semibold uppercase tracking-[0.2em] text-hc-yellow">{member.role}</p>
                   </div>
                 </li>
               );
@@ -202,7 +202,7 @@ export function MembersSection() {
               key={member.name}
               aria-hidden
               className={[
-                "h-2 rounded-full transition-all duration-300",
+                "h-2 rounded-full transition-all duration-500 ease-hc-out",
                 idx === activeIdx ? "w-6 bg-hc-yellow" : "w-2 bg-white/30"
               ].join(" ")}
             />
