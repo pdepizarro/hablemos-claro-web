@@ -12,7 +12,8 @@ type Collaborator = {
 };
 
 const collaborators: Collaborator[] = [
-  { name: "Patrio España", logoSrc: "/img/collaborators/patrio-espana.webp", href: "https://patrioespana.es/" }
+  { name: "Patrio España", logoSrc: "/img/collaborators/patrio-espana.webp", href: "https://patrioespana.es/" },
+  { name: "Revuelta", logoSrc: "/img/collaborators/revuelta.jpg", href: "https://www.revuelta.info/" }
 ];
 
 const INITIAL_CENTER = Math.floor((collaborators.length - 1) / 2);
@@ -136,7 +137,7 @@ export function CollaboratorsSection() {
                     aria-label={`${collaborator.name} (se abre en nueva pestaña)`}
                     className="group block rounded-hc-lg focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-hc-yellow focus-visible:ring-offset-2 focus-visible:ring-offset-black"
                   >
-                    <div className="relative aspect-square w-full transition-transform duration-300 group-hover:scale-105">
+                    <div className="relative aspect-square w-full overflow-hidden rounded-hc-lg transition-transform duration-300 group-hover:scale-105">
                       <Image
                         src={collaborator.logoSrc}
                         alt={`Logotipo de ${collaborator.name}`}
