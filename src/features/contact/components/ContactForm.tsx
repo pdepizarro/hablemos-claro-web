@@ -63,7 +63,7 @@ export function ContactForm() {
         <button
           type="button"
           onClick={() => setStatus("idle")}
-          className="mt-6 rounded bg-hc-yellow px-4 py-2 font-semibold text-black hover:bg-hc-red hover:text-white"
+          className="mt-6 rounded-full bg-hc-yellow px-5 py-2.5 font-semibold text-black transition-all duration-300 ease-hc-out hover:bg-hc-red hover:text-white"
         >
           Enviar otro mensaje
         </button>
@@ -178,7 +178,7 @@ export function ContactForm() {
         <button
           type="submit"
           disabled={status === "loading"}
-          className="rounded bg-hc-yellow px-6 py-3 font-bold text-black transition-colors hover:bg-[#FFD54A] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-hc-yellow focus-visible:ring-offset-2 focus-visible:ring-offset-black focus-visible:shadow-[0_0_0_4px_rgba(241,191,0,0.28)] disabled:cursor-not-allowed disabled:opacity-50"
+          className="rounded-full bg-hc-yellow px-7 py-3 font-bold text-black shadow-hc-glow transition-all duration-300 ease-hc-out hover:-translate-y-0.5 hover:bg-hc-red hover:text-white hover:shadow-hc-glow-red active:scale-[0.98] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-hc-yellow focus-visible:ring-offset-2 focus-visible:ring-offset-black focus-visible:shadow-[0_0_0_4px_rgba(241,191,0,0.28)] disabled:cursor-not-allowed disabled:opacity-50"
           aria-label="Enviar mensaje de contacto"
         >
           {status === "loading" ? "Enviando…" : "Enviar mensaje"}
@@ -186,7 +186,7 @@ export function ContactForm() {
 
         <a
           href={`mailto:${contactEmail}`}
-          className="inline-flex items-center justify-center gap-2 rounded border border-hc-yellow/45 bg-white/5 px-5 py-3 font-semibold text-hc-text transition-colors hover:border-hc-yellow hover:bg-hc-yellow/15 hover:text-hc-yellow focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-hc-yellow focus-visible:ring-offset-2 focus-visible:ring-offset-black focus-visible:shadow-[0_0_0_4px_rgba(241,191,0,0.28)]"
+          className="inline-flex items-center justify-center gap-2 rounded-full border border-white/15 bg-white/[0.04] px-6 py-3 font-semibold text-hc-text transition-all duration-300 ease-hc-out hover:-translate-y-0.5 hover:border-hc-yellow/60 hover:text-hc-yellow focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-hc-yellow focus-visible:ring-offset-2 focus-visible:ring-offset-black focus-visible:shadow-[0_0_0_4px_rgba(241,191,0,0.28)]"
           aria-label={`Enviar correo a ${contactEmail}`}
         >
           <Mail size={18} aria-hidden="true" />

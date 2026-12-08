@@ -24,18 +24,20 @@ type AsLink = BaseProps & {
 export type ButtonProps = AsButton | AsLink;
 
 const base =
-  "inline-flex items-center justify-center font-semibold rounded transition-colors duration-200 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-hc-yellow focus-visible:ring-offset-2 focus-visible:ring-offset-black";
+  "group/btn inline-flex items-center justify-center gap-2 font-semibold rounded-full transition-all duration-300 ease-hc-out will-change-transform active:scale-[0.98] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-hc-yellow focus-visible:ring-offset-2 focus-visible:ring-offset-black";
 
 const variants = {
-  primary: "bg-hc-yellow text-black border border-transparent hover:bg-hc-red hover:text-white",
-  secondary: "border border-hc-yellow text-hc-yellow hover:bg-hc-yellow hover:text-black",
-  ghost: "text-hc-text border border-transparent hover:text-hc-yellow"
+  primary:
+    "bg-hc-yellow text-black border border-transparent shadow-hc-glow hover:-translate-y-0.5 hover:bg-hc-red hover:text-white hover:shadow-hc-glow-red",
+  secondary:
+    "border border-hc-yellow/70 bg-black/30 text-hc-yellow backdrop-blur-sm hover:-translate-y-0.5 hover:border-hc-yellow hover:bg-hc-yellow hover:text-black hover:shadow-hc-glow",
+  ghost: "text-hc-text border border-white/15 hover:border-hc-yellow/60 hover:text-hc-yellow"
 } as const;
 
 const sizes = {
   sm: "px-4 py-2 text-sm",
   md: "px-6 py-3 text-base",
-  lg: "px-8 py-4 text-lg"
+  lg: "px-8 py-4 text-base sm:text-lg"
 } as const;
 
 function classes(props: BaseProps): string {

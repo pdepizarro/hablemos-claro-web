@@ -76,7 +76,7 @@ export function CollaboratorsSection() {
     <Section id="colaboradores">
       <div className="container">
         <div className="mb-4 text-center sm:mb-6">
-          <SectionTitle>
+          <SectionTitle eyebrow="Nos apoyan">
             <Highlight>Colaboradores</Highlight>
           </SectionTitle>
         </div>
@@ -163,7 +163,7 @@ export function CollaboratorsSection() {
               key={collaborator.name}
               aria-hidden
               className={[
-                "h-2 rounded-full transition-all duration-300",
+                "h-2 rounded-full transition-all duration-500 ease-hc-out",
                 idx === activeIdx ? "w-6 bg-hc-yellow" : "w-2 bg-white/30"
               ].join(" ")}
             />

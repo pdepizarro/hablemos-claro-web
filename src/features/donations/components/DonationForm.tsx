@@ -30,7 +30,6 @@ export function DonationForm() {
   const [errorMessage, setErrorMessage] = useState<string>("");
 
   const resolvedAmount = resolveDonationAmount(presetAmount, customAmount);
-  const cadenceText = mode === "monthly" ? "al mes" : "ahora";
 
   function handlePresetChange(amount: DonationPresetAmount) {
     setPresetAmount(amount);
@@ -87,27 +86,27 @@ export function DonationForm() {
           <button
             type="button"
             onClick={() => setMode("one_time")}
-            className={`rounded-hc-lg border px-3 py-3 text-left transition-colors sm:px-4 sm:py-4 ${
+            className={`rounded-hc-lg border px-3 py-3 text-left transition-all duration-300 ease-hc-out active:scale-[0.98] sm:px-4 sm:py-4 ${
               mode === "one_time"
-                ? "border-hc-yellow bg-hc-yellow/12 text-hc-yellow"
-                : "border-white/15 bg-black/35 text-hc-text hover:border-hc-yellow/45"
+                ? "border-hc-yellow bg-hc-yellow/12 text-hc-yellow shadow-hc-glow"
+                : "border-white/15 bg-black/35 text-hc-text hover:-translate-y-0.5 hover:border-hc-yellow/45"
             }`}
             aria-pressed={mode === "one_time"}
           >
-            <p className="font-heading text-lg font-bold leading-tight sm:text-xl">Donación puntual</p>
+            <p className="font-heading text-lg leading-tight sm:text-xl">Donación puntual</p>
             <p className="mt-1 text-xs text-hc-muted sm:text-sm">Pago único</p>
           </button>
           <button
             type="button"
             onClick={() => setMode("monthly")}
-            className={`rounded-hc-lg border px-3 py-3 text-left transition-colors sm:px-4 sm:py-4 ${
+            className={`rounded-hc-lg border px-3 py-3 text-left transition-all duration-300 ease-hc-out active:scale-[0.98] sm:px-4 sm:py-4 ${
               mode === "monthly"
-                ? "border-hc-yellow bg-hc-yellow/12 text-hc-yellow"
-                : "border-white/15 bg-black/35 text-hc-text hover:border-hc-yellow/45"
+                ? "border-hc-yellow bg-hc-yellow/12 text-hc-yellow shadow-hc-glow"
+                : "border-white/15 bg-black/35 text-hc-text hover:-translate-y-0.5 hover:border-hc-yellow/45"
             }`}
             aria-pressed={mode === "monthly"}
           >
-            <p className="font-heading text-lg font-bold leading-tight sm:text-xl">Donación mensual</p>
+            <p className="font-heading text-lg leading-tight sm:text-xl">Donación mensual</p>
             <p className="mt-1 text-xs text-hc-muted sm:text-sm">Suscripción recurrente</p>
           </button>
         </div>
@@ -122,10 +121,10 @@ export function DonationForm() {
             <label
               key={amount}
               className={[
-                "flex cursor-pointer items-center justify-center rounded-hc-lg border px-3 py-2.5 text-sm font-semibold transition sm:px-4 sm:py-3 sm:text-base",
+                "flex cursor-pointer items-center justify-center rounded-full border px-3 py-2.5 text-sm font-semibold transition-all duration-300 ease-hc-out active:scale-95 has-[:focus-visible]:ring-2 has-[:focus-visible]:ring-hc-yellow sm:px-4 sm:py-3 sm:text-base",
                 presetAmount === amount
-                  ? "border-hc-yellow bg-hc-yellow text-black"
-                  : "border-hc-yellow/40 text-hc-text hover:border-hc-yellow"
+                  ? "border-hc-yellow bg-hc-yellow text-black shadow-hc-glow"
+                  : "border-white/15 bg-white/[0.03] text-hc-text hover:-translate-y-0.5 hover:border-hc-yellow/60"
               ].join(" ")}
             >
               <input
@@ -146,8 +145,8 @@ export function DonationForm() {
           <label htmlFor="custom-amount" className="mb-1.5 block text-sm font-semibold text-hc-text sm:mb-2">
             Cantidad personalizada
           </label>
-          <div className="flex overflow-hidden rounded-hc-lg border border-white/20 bg-black/40 focus-within:border-hc-yellow">
-            <span className="flex items-center bg-white/10 px-3 text-sm text-hc-muted" aria-hidden="true">
+          <div className="flex overflow-hidden rounded-full border border-white/15 bg-black/40 transition-colors duration-300 focus-within:border-hc-yellow focus-within:shadow-hc-glow">
+            <span className="flex items-center bg-white/[0.06] pl-5 pr-3 text-sm text-hc-yellow" aria-hidden="true">
               €
             </span>
             <input
@@ -167,7 +166,7 @@ export function DonationForm() {
       </fieldset>
 
       {errorMessage && (
-        <p className="rounded-hc-lg border border-hc-red/35 bg-hc-red/10 px-3 py-2.5 text-sm text-hc-red sm:px-4 sm:py-3">
+        <p className="animate-fade-in rounded-hc-lg border border-hc-red/40 bg-hc-red/15 px-3 py-2.5 text-sm text-red-300 sm:px-4 sm:py-3">
           {errorMessage}
         </p>
       )}
@@ -176,7 +175,7 @@ export function DonationForm() {
         <button
           type="submit"
           disabled={status === "loading" || resolvedAmount === null}
-          className="w-full rounded bg-hc-yellow px-5 py-2.5 text-sm font-bold text-black transition-colors hover:bg-[#FFD54A] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-hc-yellow focus-visible:ring-offset-2 focus-visible:ring-offset-black disabled:cursor-not-allowed disabled:opacity-50 sm:px-6 sm:py-3 sm:text-base"
+          className="w-full rounded-full bg-hc-yellow px-5 py-3 text-sm font-bold text-black shadow-hc-glow transition-all duration-300 ease-hc-out hover:-translate-y-0.5 hover:bg-hc-red hover:text-white hover:shadow-hc-glow-red active:scale-[0.99] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-hc-yellow focus-visible:ring-offset-2 focus-visible:ring-offset-black disabled:cursor-not-allowed disabled:opacity-50 sm:px-6 sm:py-4 sm:text-base"
         >
           {status === "loading"
             ? "Conectando con Stripe..."

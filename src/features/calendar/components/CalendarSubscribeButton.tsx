@@ -30,7 +30,7 @@ export function CalendarSubscribeButton({ cid, label }: CalendarSubscribeButtonP
     <button
       type="button"
       onClick={openSubscription}
-      className="inline-flex items-center justify-center rounded border border-transparent bg-hc-yellow px-8 py-4 text-lg font-semibold text-black shadow-hc-card ring-1 ring-hc-yellow/35 transition-colors duration-200 hover:bg-hc-red hover:text-white focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-hc-yellow focus-visible:ring-offset-2 focus-visible:ring-offset-black"
+      className="group inline-flex w-full items-center justify-center rounded-full border border-transparent bg-hc-yellow px-6 py-3.5 text-base font-semibold text-black shadow-hc-glow transition-all duration-300 ease-hc-out hover:-translate-y-0.5 hover:bg-hc-red hover:text-white hover:shadow-hc-glow-red active:scale-[0.98] sm:w-auto sm:px-8 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-hc-yellow focus-visible:ring-offset-2 focus-visible:ring-offset-black"
     >
       <span className="inline-flex items-center gap-2">
         <Image
@@ -38,7 +38,7 @@ export function CalendarSubscribeButton({ cid, label }: CalendarSubscribeButtonP
           alt=""
           width={22}
           height={22}
-          className="h-[22px] w-[22px]"
+          className="h-[22px] w-[22px] rounded-sm bg-white p-px transition-transform duration-300 group-hover:scale-110"
           aria-hidden
         />
         {label}
