@@ -75,7 +75,7 @@ function buildEmailHtml(data: ContactFormData): string {
       <p style="line-height: 1.7;">${message}</p>
       <hr style="margin: 16px 0; border-color: #eee;" />
       <p style="font-size: 12px; color: #888;">
-        Mensaje enviado desde el formulario de contacto de hablemosclaro.es
+        Mensaje enviado desde el formulario de contacto de asociacionhablemosclaro.es
       </p>
     </body>
     </html>

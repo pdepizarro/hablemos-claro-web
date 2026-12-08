@@ -1,7 +1,7 @@
 export const siteConfig = {
   name: "Hablemos Claro",
   description:
-    "Asociacion civica orientada a fortalecer el pensamiento critico, la libertad de expresion y la participacion ciudadana.",
+    "Asociación cívica orientada a fortalecer el pensamiento crítico, la libertad de expresión y la participación ciudadana.",
   locale: "es-ES",
-  url: "https://hablemosclaro.es"
+  url: "https://www.asociacionhablemosclaro.es"
 } as const;
