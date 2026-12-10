@@ -45,7 +45,7 @@ export function ManifestoPreviewSection() {
               <p className="mt-6 max-w-xl text-lg leading-relaxed text-hc-muted">
                 Montamos nuestro cartel en plazas y calles de toda España. En él exponemos, sin
                 rodeos, las cuestiones que defendemos como asociación, y cualquiera que pase puede
-                pararse a debatirlas con nosotros, con respeto y con argumentos.
+                pararse a debatirlas con nosotros.
               </p>
             </Reveal>
 
